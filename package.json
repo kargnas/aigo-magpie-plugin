@@ -1,0 +1,107 @@
+{
+  "name": "aigo-magpie-plugin",
+  "version": "0.4.0",
+  "description": "Sign in to AIGO (api.aigo.sh), use its models in magpie, and see its remaining usage and your usage statistics",
+  "type": "module",
+  "main": "./index.mjs",
+  "files": [
+    "index.mjs",
+    "dashboard.mjs",
+    "locales",
+    "ui",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "magpie",
+    "magpie-plugin",
+    "aigo"
+  ],
+  "license": "GPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kargnas/aigo-magpie-plugin.git"
+  },
+  "homepage": "https://github.com/kargnas/aigo-magpie-plugin#readme",
+  "scripts": {
+    "test": "node --test index.test.mjs ui.test.mjs dashboard.test.mjs",
+    "build:ui": "node scripts/build-ui.mjs",
+    "test:ui": "playwright test"
+  },
+  "magpie": {
+    "name": "AIGO",
+    "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjEwMCAxMDAgODI0IDgyNCI+PGNsaXBQYXRoIGlkPSJib2R5Ij48cGF0aCBkPSJNOTI0LjAgNTEyLjBMOTIzLjkgNjE5LjdMOTIzLjYgNjU0LjBMOTIzLjEgNjc5LjBMOTIyLjQgNjk5LjJMOTIxLjUgNzE2LjVMOTIwLjQgNzMxLjhMOTE5LjEgNzQ1LjVMOTE3LjUgNzU4LjFMOTE1LjggNzY5LjZMOTEzLjkgNzgwLjJMOTExLjcgNzkwLjJMOTA5LjQgNzk5LjVMOTA2LjggODA4LjJMOTA0LjAgODE2LjVMOTAxLjAgODI0LjJMODk3LjcgODMxLjZMODk0LjIgODM4LjVMODkwLjUgODQ1LjFMODg2LjYgODUxLjNMODgyLjMgODU3LjJMODc3LjkgODYyLjhMODczLjEgODY4LjFMODY4LjEgODczLjFMODYyLjggODc3LjlMODU3LjIgODgyLjNMODUxLjMgODg2LjZMODQ1LjEgODkwLjVMODM4LjUgODk0LjJMODMxLjYgODk3LjdMODI0LjIgOTAxLjBMODE2LjUgOTA0LjBMODA4LjIgOTA2LjhMNzk5LjUgOTA5LjRMNzkwLjIgOTExLjdMNzgwLjIgOTEzLjlMNzY5LjYgOTE1LjhMNzU4LjEgOTE3LjVMNzQ1LjUgOTE5LjFMNzMxLjggOTIwLjRMNzE2LjUgOTIxLjVMNjk5LjIgOTIyLjRMNjc5LjAgOTIzLjFMNjU0LjAgOTIzLjZMNjE5LjcgOTIzLjlMNTEyLjAgOTI0LjBMNDA0LjMgOTIzLjlMMzcwLjAgOTIzLjZMMzQ1LjAgOTIzLjFMMzI0LjggOTIyLjRMMzA3LjUgOTIxLjVMMjkyLjIgOTIwLjRMMjc4LjUgOTE5LjFMMjY1LjkgOTE3LjVMMjU0LjQgOTE1LjhMMjQzLjggOTEzLjlMMjMzLjggOTExLjdMMjI0LjUgOTA5LjRMMjE1LjggOTA2LjhMMjA3LjUgOTA0LjBMMTk5LjggOTAxLjBMMTkyLjQgODk3LjdMMTg1LjUgODk0LjJMMTc4LjkgODkwLjVMMTcyLjcgODg2LjZMMTY2LjggODgyLjNMMTYxLjIgODc3LjlMMTU1LjkgODczLjFMMTUwLjkgODY4LjFMMTQ2LjEgODYyLjhMMTQxLjcgODU3LjJMMTM3LjQgODUxLjNMMTMzLjUgODQ1LjFMMTI5LjggODM4LjVMMTI2LjMgODMxLjZMMTIzLjAgODI0LjJMMTIwLjAgODE2LjVMMTE3LjIgODA4LjJMMTE0LjYgNzk5LjVMMTEyLjMgNzkwLjJMMTEwLjEgNzgwLjJMMTA4LjIgNzY5LjZMMTA2LjUgNzU4LjFMMTA0LjkgNzQ1LjVMMTAzLjYgNzMxLjhMMTAyLjUgNzE2LjVMMTAxLjYgNjk5LjJMMTAwLjkgNjc5LjBMMTAwLjQgNjU0LjBMMTAwLjEgNjE5LjdMMTAwLjAgNTEyLjBMMTAwLjEgNDA0LjNMMTAwLjQgMzcwLjBMMTAwLjkgMzQ1LjBMMTAxLjYgMzI0LjhMMTAyLjUgMzA3LjVMMTAzLjYgMjkyLjJMMTA0LjkgMjc4LjVMMTA2LjUgMjY1LjlMMTA4LjIgMjU0LjRMMTEwLjEgMjQzLjhMMTEyLjMgMjMzLjhMMTE0LjYgMjI0LjVMMTE3LjIgMjE1LjhMMTIwLjAgMjA3LjVMMTIzLjAgMTk5LjhMMTI2LjMgMTkyLjRMMTI5LjggMTg1LjVMMTMzLjUgMTc4LjlMMTM3LjQgMTcyLjdMMTQxLjcgMTY2LjhMMTQ2LjEgMTYxLjJMMTUwLjkgMTU1LjlMMTU1LjkgMTUwLjlMMTYxLjIgMTQ2LjFMMTY2LjggMTQxLjdMMTcyLjcgMTM3LjRMMTc4LjkgMTMzLjVMMTg1LjUgMTI5LjhMMTkyLjQgMTI2LjNMMTk5LjggMTIzLjBMMjA3LjUgMTIwLjBMMjE1LjggMTE3LjJMMjI0LjUgMTE0LjZMMjMzLjggMTEyLjNMMjQzLjggMTEwLjFMMjU0LjQgMTA4LjJMMjY1LjkgMTA2LjVMMjc4LjUgMTA0LjlMMjkyLjIgMTAzLjZMMzA3LjUgMTAyLjVMMzI0LjggMTAxLjZMMzQ1LjAgMTAwLjlMMzcwLjAgMTAwLjRMNDA0LjMgMTAwLjFMNTEyLjAgMTAwLjBMNjE5LjcgMTAwLjFMNjU0LjAgMTAwLjRMNjc5LjAgMTAwLjlMNjk5LjIgMTAxLjZMNzE2LjUgMTAyLjVMNzMxLjggMTAzLjZMNzQ1LjUgMTA0LjlMNzU4LjEgMTA2LjVMNzY5LjYgMTA4LjJMNzgwLjIgMTEwLjFMNzkwLjIgMTEyLjNMNzk5LjUgMTE0LjZMODA4LjIgMTE3LjJMODE2LjUgMTIwLjBMODI0LjIgMTIzLjBMODMxLjYgMTI2LjNMODM4LjUgMTI5LjhMODQ1LjEgMTMzLjVMODUxLjMgMTM3LjRMODU3LjIgMTQxLjdMODYyLjggMTQ2LjFMODY4LjEgMTUwLjlMODczLjEgMTU1LjlMODc3LjkgMTYxLjJMODgyLjMgMTY2LjhMODg2LjYgMTcyLjdMODkwLjUgMTc4LjlMODk0LjIgMTg1LjVMODk3LjcgMTkyLjRMOTAxLjAgMTk5LjhMOTA0LjAgMjA3LjVMOTA2LjggMjE1LjhMOTA5LjQgMjI0LjVMOTExLjcgMjMzLjhMOTEzLjkgMjQzLjhMOTE1LjggMjU0LjRMOTE3LjUgMjY1LjlMOTE5LjEgMjc4LjVMOTIwLjQgMjkyLjJMOTIxLjUgMzA3LjVMOTIyLjQgMzI0LjhMOTIzLjEgMzQ1LjBMOTIzLjYgMzcwLjBMOTIzLjkgNDA0LjNaIi8+PC9jbGlwUGF0aD48ZyBjbGlwLXBhdGg9InVybCgjYm9keSkiPgogICAgICA8cmVjdCB3aWR0aD0iMTAyNCIgaGVpZ2h0PSIxMDI0IiBmaWxsPSIjRkZEMjFGIi8+CiAgICAgIDxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE3MTMwQSIgc3Ryb2tlLXdpZHRoPSI4NCI+CiAgICAgICAgPGNpcmNsZSBjeD0iMzUyIiBjeT0iMzc2IiByPSIxMTIiLz48Y2lyY2xlIGN4PSI2NzIiIGN5PSIzNzYiIHI9IjExMiIvPgogICAgICAgIDxwYXRoIGQ9Ik0yNTAgNjcwSDczMlY4MzAiLz4KICAgICAgPC9nPgogICAgICA8Y2lyY2xlIGN4PSIzNzgiIGN5PSIzNTAiIHI9IjQ0IiBmaWxsPSIjMTcxMzBBIi8+PGNpcmNsZSBjeD0iNjk4IiBjeT0iMzUwIiByPSI0NCIgZmlsbD0iIzE3MTMwQSIvPjwvZz48L3N2Zz4=",
+    "summary": {
+      "de": "Verbinde deine Agenten mit AIGO. Einmal anmelden, ein Modell wählen und alles in magpie verwalten.",
+      "en": "Connect your agents to AIGO. Sign in once, choose a model, and manage everything in magpie.",
+      "es": "Conecta tus agentes a AIGO. Inicia sesión una vez, elige un modelo y gestiona todo desde magpie.",
+      "fr": "Connectez vos agents à AIGO. Connectez-vous une fois, choisissez un modèle et gérez tout dans magpie.",
+      "ja": "AIGO に一度サインインすれば、magpie でモデルを選んでエージェントに接続できます。",
+      "ko": "AIGO에 한 번 로그인하고, magpie에서 모델을 골라 에이전트에 연결하세요.",
+      "zh": "登录一次 AIGO，即可在 magpie 中选择模型并连接你的 AI 代理。"
+    },
+    "panels": [
+      {
+        "slot": "settings",
+        "file": "ui/panel.html",
+        "title": "AIGO setup",
+        "titles": {
+          "de": "AIGO verbinden",
+          "en": "AIGO setup",
+          "es": "Conectar AIGO",
+          "fr": "Connexion à AIGO",
+          "ja": "AIGO の接続",
+          "ko": "AIGO 연결",
+          "zh": "连接 AIGO"
+        }
+      }
+    ],
+    "actions": [
+      {
+        "id": "provider-setup",
+        "menu": "provider",
+        "title": "AIGO setup guide",
+        "titles": {
+          "de": "AIGO-Verbindungsanleitung",
+          "en": "AIGO setup guide",
+          "es": "Guía de conexión de AIGO",
+          "fr": "Guide de connexion à AIGO",
+          "ja": "AIGO 接続ガイド",
+          "ko": "AIGO 연결 안내",
+          "zh": "AIGO 连接指南"
+        }
+      },
+      {
+        "id": "agent-setup",
+        "menu": "agent",
+        "title": "AIGO setup guide",
+        "titles": {
+          "de": "AIGO-Verbindungsanleitung",
+          "en": "AIGO setup guide",
+          "es": "Guía de conexión de AIGO",
+          "fr": "Guide de connexion à AIGO",
+          "ja": "AIGO 接続ガイド",
+          "ko": "AIGO 연결 안내",
+          "zh": "AIGO 连接指南"
+        }
+      }
+    ],
+    "page": {
+      "title": "AIGO",
+      "file": "ui/index.html",
+      "icon": "ui/icon.svg",
+      "service": {
+        "port": 3492,
+        "option": "port"
+      }
+    },
+    "options": {
+      "port": 3492
+    }
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "i18next": "27.1.5"
+  },
+  "bugs": "https://github.com/kargnas/aigo-magpie-plugin/issues"
+}
