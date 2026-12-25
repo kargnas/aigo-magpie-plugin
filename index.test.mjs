@@ -279,9 +279,9 @@ function stubRaw() {
 }
 
 const signedIn = async () => ({ type: "oauth", access: "token" })
-const messages = (send, body, path = "/v1/messages") => send(`https://api.aigo.sh${path}`, {
+const messages = (send, body, path = "/v1/messages", headers = {}) => send(`https://api.aigo.sh${path}`, {
   method: "POST",
-  headers: { "content-type": "application/json", "content-length": String(Buffer.byteLength(body)) },
+  headers: { "content-type": "application/json", "content-length": String(Buffer.byteLength(body)), ...headers },
   body,
 })
 
@@ -454,6 +454,51 @@ test("a request Claude Code's tool loads already reach as sent, or one without T
   const bodies = [JSON.stringify(relayed, null, 1), JSON.stringify(noToolSearch, null, 1), JSON.stringify(relayedCompaction, null, 1)]
   for (const body of bodies) await messages(send, body)
   assert.deepEqual(sent.map((call) => call.body), bodies)
+})
+
+// A Messages request with a cache mark in each place that takes one. Claude Code 2.1.357 marks two system
+// blocks and the last message, and names a ttl only for an hour. Indented, as in claudeCode above.
+const cacheMarked = (mark) => JSON.stringify({
+  model: "group/test",
+  cache_control: mark,
+  system: [{ type: "text", text: "unmarked" }, { type: "text", text: "rules", cache_control: mark }],
+  tools: [{ name: "Bash", description: "Bash", input_schema: schema, cache_control: mark }],
+  messages: [
+    { role: "user", content: "start" },
+    { role: "assistant", content: [{ type: "tool_use", id: "t1", name: "Bash", input: { cache_control: { type: "ephemeral" } } }] },
+    { role: "user", content: [{ type: "tool_result", tool_use_id: "t1", content: "done", cache_control: mark }] },
+  ],
+}, null, 1)
+const ofSubagent = { "x-magpie-subagent": "agent-1" }
+
+test("a subagent's cache marks without a lifetime go with the five minutes they stand for", async () => {
+  const { auth } = await AigoPlugin()
+  const { fetch: send } = await auth.loader(signedIn)
+  const sent = stubRaw()
+  await messages(send, cacheMarked({ type: "ephemeral" }), "/v1/messages?beta=true", ofSubagent)
+  // The tool call's own input holds a field of the same name, which is no mark.
+  assert.deepEqual(JSON.parse(sent[0].body), JSON.parse(cacheMarked({ type: "ephemeral", ttl: "5m" })))
+  assert.equal(sent[0].headers.get("content-length"), null)
+})
+
+test("cache marks go byte for byte when they name a lifetime, are the conversation's own, or go to another API", async () => {
+  const { auth } = await AigoPlugin()
+  const { fetch: send } = await auth.loader(signedIn)
+  const sent = stubRaw()
+  const unnamed = cacheMarked({ type: "ephemeral" })
+  const cases = [
+    // An hour picked for subagents.
+    [cacheMarked({ type: "ephemeral", ttl: "1h" }), "/v1/messages", ofSubagent],
+    // The conversation's own marks also name no lifetime when the user picked none.
+    [unnamed, "/v1/messages", {}],
+    [unnamed, "/v1/chat/completions", ofSubagent],
+    [claudeCode("low", "low"), "/v1/messages", ofSubagent],
+    // Marks AIGO is to refuse, not the plugin.
+    [cacheMarked("ephemeral"), "/v1/messages", ofSubagent],
+    [cacheMarked(null), "/v1/messages", ofSubagent],
+  ]
+  for (const [body, path, headers] of cases) await messages(send, body, path, headers)
+  assert.deepEqual(sent.map((call) => call.body), cases.map(([body]) => body))
 })
 
 test("magpie is told AIGO takes Claude Code's deferred tools as sent", async () => {

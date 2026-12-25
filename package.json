@@ -1,6 +1,6 @@
 {
   "name": "aigo-magpie-plugin",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Sign in to AIGO (api.aigo.sh), use its models in magpie, and see its remaining usage and your usage statistics",
   "type": "module",
   "main": "./index.mjs",
