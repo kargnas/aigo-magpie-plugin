@@ -291,7 +291,17 @@ function withDeferredTools(request) {
   return changed
 }
 
-function asClaudeCodeSent(body, keepsEffort) {
+// A cache mark without a ttl asks for five minutes, and Claude Code names a ttl only for an hour. A subagent's
+// marks name the five minutes, so its cache is kept, and counted, no longer than Claude Code asked. The
+// conversation's own marks go as they came: without a ttl they also mean that the user picked no lifetime.
+function withSubagentCacheLifetime(request) {
+  const unnamed = [request, request.tools, request.system, request.messages.map((message) => message?.content)].flat(2)
+    .filter((part) => part?.cache_control?.type === "ephemeral" && !part.cache_control.ttl)
+  for (const part of unnamed) part.cache_control.ttl = "5m"
+  return unnamed.length > 0
+}
+
+function asClaudeCodeSent(body, keepsEffort, ofSubagent) {
   let request
   try {
     request = JSON.parse(Buffer.from(body).toString("utf8"))
@@ -301,7 +311,8 @@ function asClaudeCodeSent(body, keepsEffort) {
   if (!Array.isArray(request?.messages)) return undefined
   const effort = keepsEffort && withClaudeCodeEffort(request)
   const tools = withDeferredTools(request)
-  return effort || tools ? JSON.stringify(request) : undefined
+  const lifetime = ofSubagent && withSubagentCacheLifetime(request)
+  return effort || tools || lifetime ? JSON.stringify(request) : undefined
 }
 
 async function send(getAuth, keepsEffort, input, init) {
@@ -332,7 +343,8 @@ async function send(getAuth, keepsEffort, input, init) {
   headers.delete("x-api-key")
   headers.set("authorization", `Bearer ${auth.access}`)
   let body = request.body ? await request.arrayBuffer() : undefined
-  const restored = body && request.method === "POST" && url.pathname === "/v1/messages" ? asClaudeCodeSent(body, keepsEffort()) : undefined
+  const restored = body && request.method === "POST" && url.pathname === "/v1/messages"
+    ? asClaudeCodeSent(body, keepsEffort(), headers.has("x-claude-code-agent-id")) : undefined
   if (restored) {
     body = restored
     headers.delete("content-length")
